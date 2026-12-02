@@ -3,7 +3,7 @@ name: Docker Build
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [ci-test-ubuntu]
   workflow_dispatch:
 
 permissions:
@@ -21,9 +21,7 @@ jobs:
     # untrusted code never executes on the org runner fleet.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     # Same RunsOn runner as kube-deployments build workflows
-    runs-on:
-      - runs-on=${{ github.run_id }}
-      - runner=4core-x64-ubuntu24-build
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
